@@ -1,0 +1,161 @@
+asr_load_ms=989 threads=4 provider=low-memory
+[  1,60] partial asr=88ms mt=53ms es: No preguntes qué.
+           -> pt: Não pergunte o quê.
+[  2,29] partial asr=120ms mt=105ms es: No preguntes qué puede hacer.
+           -> pt: Não pergunte o que você pode fazer.
+[  2,93] partial asr=146ms mt=84ms es: No preguntes qué puede hacer tu país por...
+           -> pt: Não perguntes o que o teu país pode fazer...
+[  3,56] partial asr=170ms mt=79ms es: No preguntes qué puede hacer tu país por ti.
+           -> pt: Não pergunte o que seu país pode fazer por você.
+[  4,26] partial asr=179ms mt=112ms es: No preguntes qué puede hacer tu país por ti, pregunta qué puede hacer tu país.
+           -> pt: Não pergunte o que seu país pode fazer por você, pergunte o que seu país pode fazer.
+[  4,88] partial asr=209ms mt=117ms es: No preguntes qué puede hacer tu país por ti, pregunta qué puedes hacer tú.
+           -> pt: Não pergunte o que seu país pode fazer por você, pergunte o que você pode fazer.
+[  5,66] partial asr=248ms mt=194ms es: No preguntes qué puede hacer tu país por ti, pregunta qué puedes hacer quién por tu país.
+           -> pt: Não pergunte o que seu país pode fazer por você, pergunte o que você pode fazer quem para o seu país.
+[  6,17] partial asr=241ms mt=122ms es: No preguntes qué puede hacer tu país por ti, pregunta qué puedes hacer quién por tu país.
+           -> pt: Não pergunte o que seu país pode fazer por você, pergunte o que você pode fazer quem para o seu país.
+[  6,91] partial asr=280ms mt=215ms es: No preguntes qué puede hacer tu país por ti, pregunta que puedes hacer quién por tu país. Más vale que
+           -> pt: Não pergunte o que seu país pode fazer por você, pergunte o que você pode perguntar a quem para o seu país. É melhor do que
+[  7,55] partial asr=290ms mt=193ms es: No preguntes qué puede hacer tu país por ti, pregunta qué puedes hacer quién por tu país. Más vale, pájaro.
+           -> pt: Não pergunte o que seu país pode fazer por você, pergunte o que você pode fazer quem para o seu país. Melhor, pássaro.
+[  8,15] partial asr=301ms mt=197ms es: No preguntes qué puede hacer tu país por ti, pregunta qué puedes hacer quién por tu país. Más vale, pájaro en mano que 100%.
+           -> pt: Não pergunte o que seu país pode fazer por você, pergunte o que você pode fazer quem para o seu país. Melhor, pássaro na mão do que 100%.
+[  8,85] partial asr=339ms mt=195ms es: No preguntes qué puede hacer tu país por ti, pregunta qué puedes hacer quién por tu país. Más vale, pájaro en mano que cien volando a...
+           -> pt: Não pergunte o que seu país pode fazer por você, pergunte o que você pode fazer quem para o seu país. Melhor, pássaro na mão do que uma centena voando para...
+[  9,58] partial asr=361ms mt=311ms es: No preguntes que puede hacer tu país por ti, te gunta que puedes hacer tú por tu país. Más vale, pájaro en mano, que cien volando. No preguntes.
+           -> pt: Não pergunte o que seu país pode fazer por você, você é morto a tiros que você pode fazer pelo seu país. Melhor, pássaro na mão, do que uma centena de voo. Não pergunte.
+[ 10,18] partial asr=380ms mt=215ms es: No preguntes qué puede hacer tu país por ti. Pregunta qué puedes hacer tú por tu país. Más vale, pájaro en mano que cien volando. No preguntes qué.
+           -> pt: Não pergunte o que seu país pode fazer por você. Pergunte o que você pode fazer pelo seu país. Melhor, pássaro na mão do que uma centena de voo. Não pergunte o quê.
+[ 10,79] partial asr=390ms mt=223ms es: No preguntes qué puede hacer tu país por ti. Pregunta qué puedes hacer quién por tu país. Más vale, pájaro en mano que cien volando. No preguntes qué puede hacer tu
+           -> pt: Não pergunte o que seu país pode fazer por você. Pergunte o que você pode fazer para quem para o seu país. Melhor, pássaro na mão do que uma centena de voo. Não pergunte o que você pode fazer
+[ 11,45] partial asr=428ms mt=218ms es: No preguntes qué puede hacer tu país por ti. Pregunta qué puedes hacer quién por tu país. Más vale, pájaro en mano que cien volando. No preguntes qué puede hacer tu país por ti.
+           -> pt: Não pergunte o que seu país pode fazer por você. Pergunte o que você pode fazer para quem para o seu país. Melhor, pássaro na mão do que uma centena de voo. Não pergunte o que seu país pode fazer por você.
+[ 12,09] FINAL   asr=422ms mt=208ms es: No preguntes qué puede hacer tu país por ti. Pregunta qué puedes hacer quién por tu país. Más vale, pájaro en mano que cien volando. No preguntes qué puede hacer tu país por ti.
+           -> pt: Não pergunte o que seu país pode fazer por você. Pergunte o que você pode fazer para quem para o seu país. Melhor, pássaro na mão do que uma centena de voo. Não pergunte o que seu país pode fazer por você.
+[ 12,35] partial asr=106ms mt=35ms es: Pregunta que puedes hacer.
+           -> pt: Pergunta que você pode fazer.
+[ 13,00] partial asr=117ms mt=80ms es: Pregunta que puedes hacer que un poco.
+           -> pt: Pergunte o que você pode fazer um pouco.
+[ 13,66] partial asr=142ms mt=62ms es: Pregunta que puedes hacer King por tu país.
+           -> pt: Pergunte o que você pode pedir ao King para o seu país.
+[ 14,30] partial asr=180ms mt=60ms es: Pregunta que puedes hacer tú por tu país.
+           -> pt: Pergunte o que você pode pedir para o seu país.
+[ 15,01] partial asr=197ms mt=93ms es: Pregunta qué puedes hacer tú por tu país. Más vale para...
+           -> pt: Pergunte o que você pode fazer pelo seu país. Melhor para...
+[ 15,62] partial asr=219ms mt=97ms es: Pregunta qué puedes hacer tú por tu país. Más vale, pájaro en mano.
+           -> pt: Pergunte o que você pode fazer pelo seu país. Melhor, pássaro na mão.
+[ 16,34] partial asr=231ms mt=145ms es: Pregunta qué puedes hacer tú por tu país. Más vale, pájaro en mano que cían volando.
+           -> pt: Pergunte o que você pode fazer pelo seu país. Melhor, pássaro na mão que eles estavam voando.
+[ 16,91] partial asr=247ms mt=97ms es: Pregunta qué puedes hacer tú por tu país. Más vale, pájaro en mano que siguen volando.
+           -> pt: Pergunte o que você pode fazer pelo seu país. Melhor, pássaro na mão que continua voando.
+[ 17,64] partial asr=273ms mt=156ms es: Pregunta qué puedes hacer tú por tu país. Más vale, pájaro en mano, que cien volando. No preguntes.
+           -> pt: Pergunte o que você pode fazer pelo seu país. Melhor, pássaro na mão, do que uma centena de voo. Não pergunte.
+[ 18,27] partial asr=290ms mt=164ms es: Pregunta qué puedes hacer tú por tu país. Más vale, pájaro en mano, que cien volando o. No preguntes qué puede hacer.
+           -> pt: Pergunte o que você pode fazer pelo seu país. Melhor, pássaro na mão, do que uma centena voando ou. Não pergunte o que ele pode fazer.
+[ 18,89] partial asr=315ms mt=161ms es: Pregunta qué puedes hacer tú por tu país. Más vale, pájaro en mano que cien volando o. No preguntes qué puede hacer tu país.
+           -> pt: Pergunte o que você pode fazer pelo seu país. Melhor, pássaro na mão do que uma centena de voo ou. Não pergunte o que seu país pode fazer.
+[ 19,57] partial asr=335ms mt=172ms es: Pregunta qué puedes hacer tú por tu país. Más vale, pájaro en mano que cien volando o. No preguntes ¿qué puede hacer tu país por ti?
+           -> pt: Pergunte o que você pode fazer pelo seu país. Melhor, pássaro na mão do que uma centena de voo ou. Não pergunte o que seu país pode fazer por você?
+[ 20,35] partial asr=349ms mt=338ms es: Pregunta qué puedes hacer tú por tu país. Más vale, pájaro en mano que cien volando. No preguntes qué puede hacer tu país por ti. Pregunta.
+           -> pt: Pergunte o que você pode fazer pelo seu país. Melhor, pássaro na mão do que uma centena de voo. Não pergunte o que seu país pode fazer por você. Pergunta.
+[ 20,94] partial asr=364ms mt=223ms es: Pregunta qué puedes hacer quién por tu país. Más vale, pájaro en mano que cien volando. No preguntes qué puede hacer tu país por ti. Pregunta qué puedes hacer.
+           -> pt: Pergunte o que você pode fazer para quem para o seu país. Melhor, pássaro na mão do que uma centena de voo. Não pergunte o que seu país pode fazer por você. Pergunte o que você pode fazer.
+[ 21,56] partial asr=396ms mt=219ms es: Punta que puedes hacer king por tu país. Más vale, pájaro en mano que cien volando. No preguntes qué puede hacer tu país por ti. Pegunta qué puedes hacer king por ti.
+           -> pt: Ponto que você pode fazer rei para o seu país. Melhor, pássaro na mão do que uma centena de voo. Não pergunte o que seu país pode fazer por você. Pergunte o que você pode fazer rei por si mesmo.
+[ 22,19] partial asr=417ms mt=206ms es: Pregunta qué puedes hacer king por tu pais. Más vale, pájaro en mano que cien volando o... No preguntes qué puede hacer tu país por ti. Pregunta qué puedes hacer quien por tu pais.
+           -> pt: Pergunte o que você pode fazer rei pelo seu país. Melhor, pássaro na mão do que uma centena voando ou... Não pergunte o que seu país pode fazer por você. Pergunte o que você pode fazer para quem para o seu país.
+[ 22,84] FINAL   asr=415ms mt=225ms es: Pregunta qué puedes hacer quien por tu pais. Más vale, pájaro en mano que cien volando o... No preguntes qué puede hacer tu país por ti. Pregunta qué puedes hacer quien por tupais.
+           -> pt: Pergunte o que você pode fazer para quem para o seu país. Melhor, pássaro na mão do que uma centena voando ou... Não pergunte o que seu país pode fazer por você. Pergunte o que você pode fazer que por tupais.
+[ 22,99] partial asr=103ms mt=27ms es: Más vale pájaros.
+           -> pt: Melhores pássaros.
+[ 23,69] partial asr=137ms mt=42ms es: Más vale pájaro en mano que
+           -> pt: Melhor pássaro na mão do que
+[ 24,32] partial asr=146ms mt=59ms es: Más vale pájaro en mano que cien volando
+           -> pt: Melhor pássaro na mão do que uma centena de voo
+[ 25,00] partial asr=181ms mt=62ms es: Más vale pájaro en mano que siguen volando.
+           -> pt: É melhor pássaro na mão que continue voando.
+[ 25,66] partial asr=199ms mt=98ms es: Más vale, pájaro en mano que cien volando. No preguntes que...
+           -> pt: Melhor, pássaro na mão do que uma centena de voo. Não perguntes isso...
+[ 26,34] partial asr=224ms mt=109ms es: Más vale, pájaro en mano que cien volando. No preguntes qué puede hacer.
+           -> pt: Melhor, pássaro na mão do que uma centena de voo. Não pergunte o que ele pode fazer.
+[ 26,99] partial asr=245ms mt=133ms es: Más vale, pájaro en mano que cien volando. No preguntes qué puede hacer tu país, po.
+           -> pt: Melhor, pássaro na mão do que uma centena de voo. Não pergunte o que seu país pode fazer, op.
+[ 27,58] partial asr=240ms mt=125ms es: Más vale, pájaro en mano que cien volando. No preguntes qué puede hacer tu país porque...
+           -> pt: Melhor, pássaro na mão do que uma centena de voo. Não pergunte o que o seu país pode fazer porque...
+[ 28,26] partial asr=266ms mt=148ms es: Más vale, pájaro en mano que cien volando. No preguntes qué puede hacer tu país porque te pregunta qué.
+           -> pt: Melhor, pássaro na mão do que uma centena de voo. Não pergunte o que seu país pode fazer porque ele lhe pergunta o que.
+[ 28,92] partial asr=293ms mt=168ms es: Más vale, pájaro en mano que cien volando. No preguntes qué puede hacer tu país por ti, pregunta qué puedes hacer.
+           -> pt: Melhor, pássaro na mão do que uma centena de voo. Não pergunte o que seu país pode fazer por você, pergunte o que você pode fazer.
+[ 29,63] partial asr=315ms mt=197ms es: Más vale, pájaro en mano que cien volando. No preguntes qué puede hacer tu país por ti. Pregunta que puedes hacer tú por tu
+           -> pt: Melhor, pássaro na mão do que uma centena de voo. Não pergunte o que seu país pode fazer por você. Pergunte o que você pode pedir para o seu
+[ 30,22] partial asr=323ms mt=189ms es: Más vale, pájaro en mano que cien volando. No preguntes qué puede hacer tu país por ti, pregunta qué puedes hacer tú por tu país.
+           -> pt: Melhor, pássaro na mão do que uma centena de voo. Não pergunte o que seu país pode fazer por você, pergunte o que você pode fazer pelo seu país.
+[ 31,00] partial asr=356ms mt=275ms es: Más vale, pájaro en mano que cien volando. No preguntes qué puede hacer tu país por ti, pregunta qué puedes hacer tú por tu país. Más vale
+           -> pt: Melhor, pássaro na mão do que uma centena de voo. Não pergunte o que seu país pode fazer por você, pergunte o que você pode fazer pelo seu país. Melhor
+[ 31,53] partial asr=368ms mt=165ms es: Más vale, pájaro en mano que cien volando. No preguntes qué puede hacer tu país por ti. Pregunta qué puedes hacer tú por tu país.
+           -> pt: Melhor, pássaro na mão do que uma centena de voo. Não pergunte o que seu país pode fazer por você. Pergunte o que você pode fazer pelo seu país.
+[ 32,23] partial asr=401ms mt=211ms es: Más vale, pájaro en mano que 100 volando. No preguntes qué puede hacer tu país por ti. Pregunta qué puedes hacer tú por tu país. Más vale, pájaro en mano que cien volando.
+           -> pt: Melhor, pássaro na mão do que 100 voando. Não pergunte o que seu país pode fazer por você. Pergunte o que você pode fazer pelo seu país. Melhor, pássaro na mão do que uma centena de voo.
+[ 32,87] partial asr=418ms mt=222ms es: Más vale, pájaro en mano que cien volando. No preguntes qué puede hacer tu país por ti. Pregunta qué puedes hacer tú por tu país. Más vale, pájaro en mano que cien volando o.
+           -> pt: Melhor, pássaro na mão do que uma centena de voo. Não pergunte o que seu país pode fazer por você. Pergunte o que você pode fazer pelo seu país. Melhor, pássaro na mão do que uma centena de voo ou.
+[ 33,57] FINAL   asr=423ms mt=273ms es: Más vale, pájaro en mano queció en volando o No preguntes qué puede hacer tu país por ti. Pregunta qué puedes hacer tú por tu país. Más vale, pájaro en mano que cien volando o.
+           -> pt: Melhor, pássaro na mão quieto em voar ou Não pergunte o que seu país pode fazer por você. Pergunte o que você pode fazer pelo seu país. Melhor, pássaro na mão do que uma centena de voo ou.
+[ 33,72] partial asr=101ms mt=43ms es: No preguntes qué puedes.
+           -> pt: Não pergunte o que puder.
+[ 34,37] partial asr=141ms mt=58ms es: No preguntes qué puede hacer tu
+           -> pt: Não pergunte o que você pode fazer
+[ 35,07] partial asr=151ms mt=98ms es: No preguntes qué puede hacer tu país por ti.
+           -> pt: Não pergunte o que seu país pode fazer por você.
+[ 35,62] partial asr=172ms mt=46ms es: No preguntes qué puede hacer tu país por ti.
+           -> pt: Não pergunte o que seu país pode fazer por você.
+[ 36,25] partial asr=180ms mt=58ms es: No preguntes qué puede hacer tu país por ti, pregunta qué puede
+           -> pt: Não pergunte o que seu país pode fazer por você, pergunte o que pode
+[ 36,93] partial asr=205ms mt=66ms es: No preguntes qué puede hacer tu país por ti, pregunta qué puedes hacer tú.
+           -> pt: Não pergunte o que seu país pode fazer por você, pergunte o que você pode fazer.
+[ 37,57] partial asr=231ms mt=76ms es: No preguntes qué puede hacer tu país por ti, pregunta qué puedes hacer tú por tu país.
+           -> pt: Não pergunte o que seu país pode fazer por você, pergunte o que você pode fazer pelo seu país.
+[ 38,24] partial asr=255ms mt=76ms es: No preguntes qué puede hacer tu país por ti, pregunta qué puedes hacer tú por tu país.
+           -> pt: Não pergunte o que seu país pode fazer por você, pergunte o que você pode fazer pelo seu país.
+[ 38,91] partial asr=286ms mt=118ms es: No preguntes qué puede hacer tu país por ti, pregunta qué puedes hacer tú por tu país. Más vale.
+           -> pt: Não pergunte o que seu país pode fazer por você, pergunte o que você pode fazer pelo seu país. Melhor.
+[ 39,57] partial asr=305ms mt=107ms es: No preguntes qué puede hacer tu país por ti. Pregunta qué puedes hacer tú por tu país. Más vale, pájaro en mano.
+           -> pt: Não pergunte o que seu país pode fazer por você. Pergunte o que você pode fazer pelo seu país. Melhor, pássaro na mão.
+[ 40,21] partial asr=320ms mt=132ms es: No preguntes qué puede hacer tu país por ti, pregunta qué puedes hacer tú por tu país. Más vale, pájaro en mano que cien volante.
+           -> pt: Não pergunte o que seu país pode fazer por você, pergunte o que você pode fazer pelo seu país. Melhor, pássaro na mão do que uma centena de panfleto.
+[ 40,89] partial asr=346ms mt=121ms es: No preguntes qué puede hacer tu país por ti. Pregunta qué puedes hacer tú por tu país. Más vale, pájaro en mano que cien volando.
+           -> pt: Não pergunte o que seu país pode fazer por você. Pergunte o que você pode fazer pelo seu país. Melhor, pássaro na mão do que uma centena de voo.
+[ 41,53] partial asr=363ms mt=144ms es: No preguntes qué puede hacer tu país por ti. Pregunta qué puedes hacer tú por tu país. Más vale, pájaro en mano que cien volando. No preguntes.
+           -> pt: Não pergunte o que seu país pode fazer por você. Pergunte o que você pode fazer pelo seu país. Melhor, pássaro na mão do que uma centena de voo. Não pergunte.
+[ 42,14] partial asr=388ms mt=148ms es: No preguntes qué puede hacer tu país por ti. Pregunta qué puedes hacer tú por tu país. Más vale, pájaro en mano que cien volando. No preguntes qué puede.
+           -> pt: Não pergunte o que seu país pode fazer por você. Pergunte o que você pode fazer pelo seu país. Melhor, pássaro na mão do que uma centena de voo. Não pergunte o que ele pode.
+[ 42,82] partial asr=413ms mt=148ms es: No preguntes qué puede hacer tu país por ti. Pregunta qué puedes hacer tú por tu país. Más vale, pájaro en mano que cien volando. No preguntes qué puede hacer tu país.
+           -> pt: Não pergunte o que seu país pode fazer por você. Pergunte o que você pode fazer pelo seu país. Melhor, pássaro na mão do que uma centena de voo. Não pergunte o que seu país pode fazer.
+[ 43,44] partial asr=431ms mt=152ms es: No preguntes qué puede hacer tu país por ti. Pregunta qué puedes hacer tú por tu país. Más vale, pájaro en mano que cien volando. No preguntes qué puede hacer tu país por ti.
+           -> pt: Não pergunte o que seu país pode fazer por você. Pergunte o que você pode fazer pelo seu país. Melhor, pássaro na mão do que uma centena de voo. Não pergunte o que seu país pode fazer por você.
+[ 44,02] FINAL   asr=427ms mt=151ms es: No preguntes qué puede hacer tu país por ti. Pregunta qué puedes hacer tú por tu país. Más vale, pájaro en mano que cien volando. No preguntes qué puede hacer tu país por ti.
+           -> pt: Não pergunte o que seu país pode fazer por você. Pergunte o que você pode fazer pelo seu país. Melhor, pássaro na mão do que uma centena de voo. Não pergunte o que seu país pode fazer por você.
+[ 44,22] partial asr=93ms mt=25ms es: Pregunta que puedes hacer.
+           -> pt: Pergunta que você pode fazer.
+[ 44,92] partial asr=130ms mt=36ms es: Pregunta que puedes hacer que un poco.
+           -> pt: Pergunte o que você pode fazer um pouco.
+[ 45,53] partial asr=132ms mt=41ms es: Pregunta que puedes hacer King por tu país.
+           -> pt: Pergunte o que você pode pedir ao King para o seu país.
+[ 46,19] partial asr=150ms mt=39ms es: Pregunta qué puedes hacer tú por tu país.
+           -> pt: Pergunte o que você pode fazer pelo seu país.
+[ 46,84] partial asr=178ms mt=56ms es: Pregunta qué puedes hacer tú por tu país. Más vale.
+           -> pt: Pergunte o que você pode fazer pelo seu país. Melhor.
+[ 47,47] partial asr=197ms mt=61ms es: Pregunta qué puedes hacer tú por tu país. Más vale, pájaro en mano.
+           -> pt: Pergunte o que você pode fazer pelo seu país. Melhor, pássaro na mão.
+[ 48,16] partial asr=228ms mt=73ms es: Pregunta qué puedes hacer tú por tu país. Más vale, pájaro en mano que cien volando.
+           -> pt: Pergunte o que você pode fazer pelo seu país. Melhor, pássaro na mão do que uma centena de voo.
+[ 48,77] partial asr=244ms mt=73ms es: Pregunta qué puedes hacer tú por tu país. Más vale, pájaro en mano que cien volando.
+           -> pt: Pergunte o que você pode fazer pelo seu país. Melhor, pássaro na mão do que uma centena de voo.
+[ 49,08] FINAL   asr=226ms mt=73ms es: Pregunta qué puedes hacer tú por tu país. Más vale, pájaro en mano que cien volando.
+           -> pt: Pergunte o que você pode fazer pelo seu país. Melhor, pássaro na mão do que uma centena de voo.
+
+word_lag_s    median=0,75 p90=1,25 max=2,06 (spoken -> translated on screen, n=152)
+final_lag_s   median=0,98 max=1,38 (end of phrase -> final translation)
+asr_ms        median=247 max=431   translate_ms median=121 max=338
+cpu_percent_of_pc asr=8,1 translate=1,4 (wall 49s)
+memory_mb private: app=1067 translator=325 | working set: app=989 translator=333

@@ -1,0 +1,10 @@
+asr_load_ms=6053 threads=4 provider=default
+en.wav audio=3,8s decode=1440ms | Ask not what your country can do for you. Ask what you can do for your country.
+es.wav audio=5,3s decode=273ms | No preguntes qué puede hacer tu país por ti, pregunta qué puedes hacer tú por tu país.
+ru-russian.wav audio=3,6s decode=146ms | Нет провала, кроме того, чтобы больше не пытаться.
+pt-portuguese.wav audio=5,3s decode=228ms | O amor cura as pessoas, tanto as que o dão quanto as que o recebem.
+es-spanish.wav audio=2,4s decode=1333ms | Más vale pájaro en mano que cien volando.
+en-english.wav audio=1,0s decode=681ms | I love you.
+uk-ukrainian.wav audio=6,0s decode=1770ms | Важливе завдання не стільки бачити ще невідоме, а дивитися на відоме очима, які не бачили.
+fr-french.wav audio=3,6s decode=1488ms | Les hommes run d'hier ne gagnent pas les matchs d'aujourd'hui.
+private_mb=763 working_set_mb=830

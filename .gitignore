@@ -1,0 +1,11 @@
+# Built or downloaded; see README
+app/dist/
+app/obj/
+app/engine/*.exe
+app/engine/*.dll
+app/engine/*.wasm
+app/engine/*.onnx
+app/tests/shots/
+app/tests/*.wav
+benchmark/bin/
+benchmark/downloads/

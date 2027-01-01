@@ -1,0 +1,127 @@
+asr_load_ms=1063 threads=4 provider=low-memory
+[  2,08] partial asr=86ms mt=88ms ru: Нет провала, кроме того.
+           -> pt: Não há fracasso, além disso.
+           -> en: There is no failure, besides.
+           -> ru: Нет провала, кроме того.
+[  2,74] partial asr=119ms mt=119ms ru: Нет провала, кроме того, чтобы
+           -> pt: Não há nenhum fracasso além de
+           -> en: There is no failure other than
+           -> ru: Нет провала, кроме того, чтобы
+[  3,38] partial asr=137ms mt=97ms ru: Нет провала, кроме того, чтобы больше не
+           -> pt: Não há fracasso, exceto que não há mais
+           -> en: There is no failure, except that no longer
+           -> ru: Нет провала, кроме того, чтобы больше не
+[  4,08] partial asr=169ms mt=146ms ru: Нет провала, кроме того, чтобы больше не пытаться.
+           -> pt: Não há fracasso, exceto não tentar novamente.
+           -> en: There is no failure, except not to try again.
+           -> ru: Нет провала, кроме того, чтобы больше не пытаться.
+[  4,70] FINAL   asr=172ms mt=161ms ru: Нет провала, кроме того, чтобы больше не пытаться.
+           -> pt: Não há fracasso, exceto não tentar novamente.
+           -> en: There is no failure, except not to try again.
+           -> ru: Нет провала, кроме того, чтобы больше не пытаться.
+[  6,75] partial asr=95ms mt=143ms es: No preguntes que...
+           -> pt: Não perguntes isso...
+           -> en: Don't ask that...
+           -> ru: Не спрашивай об этом...
+[  7,47] partial asr=117ms mt=198ms es: No preguntes qué puede hacerte.
+           -> pt: Não pergunte o que pode fazer você.
+           -> en: Don't ask what can do you.
+           -> ru: Не спрашивай, что ты можешь сделать.
+[  8,24] partial asr=151ms mt=333ms es: No preguntes qué puede hacer tu país por el mundo.
+           -> pt: Não pergunte o que o seu país pode fazer pelo mundo.
+           -> en: Don’t ask what your country can do for the world.
+           -> ru: Не спрашивайте, что ваша страна может сделать для всего мира.
+[  8,93] partial asr=177ms mt=354ms es: No preguntes qué puede hacer tu país por ti.
+           -> pt: Não pergunte o que seu país pode fazer por você.
+           -> en: Don't ask what your country can do for you.
+           -> ru: Не спрашивайте, что ваша страна может сделать для вас.
+[  9,62] partial asr=211ms mt=402ms es: No preguntes qué puede hacer tu país por ti, pregunta qué puede hacer tu país.
+           -> pt: Não pergunte o que seu país pode fazer por você, pergunte o que seu país pode fazer.
+           -> en: Don’t ask what your country can do for you, ask what your country can do.
+           -> ru: Не спрашивайте, что ваша страна может сделать для вас, спросите, что может сделать ваша страна.
+[ 10,29] partial asr=207ms mt=463ms es: No preguntes qué puede hacer tu país por ti, pregunta qué puedes hacer tú.
+           -> pt: Não pergunte o que seu país pode fazer por você, pergunte o que você pode fazer.
+           -> en: Don’t ask what your country can do for you, ask what you can do.
+           -> ru: Не спрашивайте, что ваша страна может сделать для вас, спросите, что вы можете сделать.
+[ 11,11] partial asr=240ms mt=570ms es: No preguntes qué puede hacer tu país por ti, pregunta qué puedes hacer quién por tu país.
+           -> pt: Não pergunte o que seu país pode fazer por você, pergunte o que você pode fazer quem para o seu país.
+           -> en: Don’t ask what your country can do for you, ask what you can do who for your country.
+           -> ru: Не спрашивайте, что ваша страна может сделать для вас, спросите, что вы можете сделать для своей страны.
+[ 11,82] partial asr=267ms mt=442ms es: No preguntes qué puede hacer tu país por ti, pregunta qué puedes hacer quién por tu país.
+           -> pt: Não pergunte o que seu país pode fazer por você, pergunte o que você pode fazer quem para o seu país.
+           -> en: Don’t ask what your country can do for you, ask what you can do who for your country.
+           -> ru: Не спрашивайте, что ваша страна может сделать для вас, спросите, что вы можете сделать для своей страны.
+[ 12,47] FINAL   asr=254ms mt=396ms es: No preguntes qué puede hacer tu país por ti, pregunta qué puedes hacer quién por tu país.
+           -> pt: Não pergunte o que seu país pode fazer por você, pergunte o que você pode fazer quem para o seu país.
+           -> en: Don’t ask what your country can do for you, ask what you can do who for your country.
+           -> ru: Не спрашивайте, что ваша страна может сделать для вас, спросите, что вы можете сделать для своей страны.
+[ 13,54] partial asr=108ms mt=79ms pt: O amor cura todos.
+           -> pt: O amor cura todos.
+           -> en: Love heals everyone.
+           -> ru: Любовь исцелила всех.
+[ 14,22] partial asr=113ms mt=95ms pt: O amor cura as pessoas.
+           -> pt: O amor cura as pessoas.
+           -> en: Love heals people.
+           -> ru: Любовь исцелила людей.
+[ 14,82] partial asr=143ms mt=64ms pt: O amor cura as pessoas.
+           -> pt: O amor cura as pessoas.
+           -> en: Love heals people.
+           -> ru: Любовь исцелила людей.
+[ 15,01] FINAL   asr=122ms mt=71ms pt: O amor cura as pessoas.
+           -> pt: O amor cura as pessoas.
+           -> en: Love heals people.
+           -> ru: Любовь исцелила людей.
+[ 15,96] partial asr=102ms mt=102ms pt: Tanto as queudão.
+           -> pt: Tanto as queudão.
+           -> en: So much the thresoning.
+           -> ru: Столько прогонов.
+[ 16,61] partial asr=114ms mt=91ms pt: Tanto a esquiudão quanto a
+           -> pt: Tanto a esquiudão quanto a
+           -> en: Both skiudon and
+           -> ru: И скиудон, и
+[ 17,32] partial asr=156ms mt=149ms pt: Tanto as que o dão quanto as que o recebem.
+           -> pt: Tanto as que o dão quanto as que o recebem.
+           -> en: Both those who give it and those who receive it.
+           -> ru: И те, которые дают его, и те, кто получает его.
+[ 17,88] partial asr=161ms mt=105ms pt: Tanto as que o dão quanto as que o recebem.
+           -> pt: Tanto as que o dão quanto as que o recebem.
+           -> en: Both those who give it and those who receive it.
+           -> ru: И те, которые дают его, и те, кто получает его.
+[ 18,14] FINAL   asr=159ms mt=102ms pt: Tanto as que o dão quanto as que o recebem.
+           -> pt: Tanto as que o dão quanto as que o recebem.
+           -> en: Both those who give it and those who receive it.
+           -> ru: И те, которые дают его, и те, кто получает его.
+[ 20,35] partial asr=94ms mt=36ms en: Ask not what your customers are.
+           -> pt: Não pergunte quais são seus clientes.
+           -> en: Ask not what your customers are.
+           -> ru: Не спрашивайте, каковы ваши клиенты.
+[ 20,98] partial asr=129ms mt=46ms en: Ask not what your country can do for you.
+           -> pt: Não pergunte o que o seu país pode fazer por você.
+           -> en: Ask not what your country can do for you.
+           -> ru: Не спрашивайте, что ваша страна может сделать для вас.
+[ 21,67] partial asr=138ms mt=74ms en: Ask not what your country can do for you. Ask what you can do.
+           -> pt: Não pergunte o que o seu país pode fazer por você. Pergunte o que você pode fazer.
+           -> en: Ask not what your country can do for you. Ask what you can do.
+           -> ru: Не спрашивайте, что ваша страна может сделать для вас. Спросите, что вы можете сделать.
+[ 22,30] partial asr=168ms mt=74ms en: Ask not what your country can do for you. Ask what you can do for you.
+           -> pt: Não pergunte o que o seu país pode fazer por você. Pergunte o que você pode fazer por você.
+           -> en: Ask not what your country can do for you. Ask what you can do for you.
+           -> ru: Не спрашивайте, что ваша страна может сделать для вас. Спросите, что вы можете сделать для вас.
+[ 22,98] partial asr=188ms mt=78ms en: Ask not what your country can do for you. Ask what you can do for your country.
+           -> pt: Não pergunte o que o seu país pode fazer por você. Pergunte o que você pode fazer pelo seu país.
+           -> en: Ask not what your country can do for you. Ask what you can do for your country.
+           -> ru: Не спрашивайте, что ваша страна может сделать для вас. Спросите, что вы можете сделать для своей страны.
+[ 23,60] partial asr=214ms mt=76ms en: Ask not what your country can do for you. Ask what you can do for your country.
+           -> pt: Não pergunte o que o seu país pode fazer por você. Pergunte o que você pode fazer pelo seu país.
+           -> en: Ask not what your country can do for you. Ask what you can do for your country.
+           -> ru: Не спрашивайте, что ваша страна может сделать для вас. Спросите, что вы можете сделать для своей страны.
+[ 23,87] FINAL   asr=200ms mt=74ms en: Ask not what your country can do for you. Ask what you can do for your country.
+           -> pt: Não pergunte o que o seu país pode fazer por você. Pergunte o que você pode fazer pelo seu país.
+           -> en: Ask not what your country can do for you. Ask what you can do for your country.
+           -> ru: Не спрашивайте, что ваша страна может сделать для вас. Спросите, что вы можете сделать для своей страны.
+
+word_lag_s    median=0,49 p90=1,14 max=1,29 (spoken -> translated on screen, n=57)
+final_lag_s   median=0,78 max=1,70 (end of phrase -> final translation)
+asr_ms        median=156 max=267   translate_ms median=102 max=570
+cpu_percent_of_pc asr=3,5 translate=1,4 (wall 26s)
+memory_mb private: app=878 translator=638 | working set: app=837 translator=596

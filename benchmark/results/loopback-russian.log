@@ -1,0 +1,28 @@
+asr_load_ms=1048 threads=4 provider=low-memory
+[  2,57] partial asr=119ms mt=57ms ru: Нет провала, кроме того.
+           -> pt: Não há fracasso, além disso.
+[  3,21] partial asr=120ms mt=88ms ru: Нет провала, кроме того, чтобы
+           -> pt: Não há nenhum fracasso além de
+[  3,85] partial asr=153ms mt=70ms ru: Нет провала, кроме того, чтобы больше не
+           -> pt: Não há fracasso, exceto que não há mais
+[  4,52] partial asr=168ms mt=100ms ru: Нет провала, кроме того, чтобы больше не пытаться.
+           -> pt: Não há fracasso, exceto não tentar novamente.
+[  5,07] FINAL   asr=150ms mt=99ms ru: Нет провала, кроме того, чтобы больше не пытаться.
+           -> pt: Não há fracasso, exceto não tentar novamente.
+[  7,80] partial asr=94ms mt=42ms ru: Нет провала, кроме того.
+           -> pt: Não há fracasso, além disso.
+[  8,44] partial asr=117ms mt=49ms ru: Нет провала, кроме того, чтобы
+           -> pt: Não há nenhum fracasso além de
+[  9,14] partial asr=144ms mt=106ms ru: Нет провала, кроме того, чтобы больше не.
+           -> pt: Não há nenhum fracasso, exceto que não mais.
+[  9,75] partial asr=161ms mt=76ms ru: Нет провала, кроме того, чтобы больше не пытаться.
+           -> pt: Não há fracasso, exceto não tentar novamente.
+[ 10,34] FINAL   asr=179ms mt=77ms ru: Нет провала, кроме того, чтобы больше не пытаться.
+           -> pt: Não há fracasso, exceto não tentar novamente.
+
+word_lag_s    median=0,62 p90=1,39 max=1,45 (spoken -> translated on screen, n=16)
+final_lag_s   median=0,89 max=0,89 (end of phrase -> final translation)
+asr_ms        median=150 max=179   translate_ms median=77 max=106
+cpu_percent_of_pc asr=2,4 translate=0,7 (wall 11s)
+memory_mb private: app=846 translator=324 | working set: app=801 translator=329
+loopback_peak=0,920
