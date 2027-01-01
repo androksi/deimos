@@ -29,7 +29,7 @@ Someone is streaming in Russian and you only speak Portuguese. Open Deimos, pres
 
 ## Getting started
 
-1. Open `Deimos.exe`.
+1. Download `Deimos.exe` from the [latest release](https://github.com/androksi/deimos/releases/latest) and open it.
 2. Check **My language** and add any other languages you want to see.
 3. Press **Start captions**.
 
@@ -88,6 +88,8 @@ powershell -ExecutionPolicy Bypass -File app\build.ps1
 ```
 
 The first command downloads the engine files from their official sources and checks them. The second creates `app\dist\Deimos.exe`.
+
+To publish a version, add `docs/release-notes/<tag>.md` and push the tag. GitHub builds the exe and creates the release.
 
 <details>
 <summary><b>Project layout and tests</b></summary>

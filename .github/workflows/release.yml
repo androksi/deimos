@@ -1,0 +1,31 @@
+# Pushing a tag such as v0.1.0 builds Deimos.exe from source and publishes it as a release.
+# The text comes from docs/release-notes/<tag>.md.
+name: Release
+on:
+  push:
+    tags: ['v*']
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - name: Download and check the engine
+        shell: powershell
+        run: app\tools\fetch-engine.ps1
+      - name: Build
+        shell: powershell
+        run: app\build.ps1
+      - name: Publish
+        shell: powershell
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $tag = $env:GITHUB_REF_NAME
+          $sha = (Get-FileHash app\dist\Deimos.exe -Algorithm SHA256).Hash.ToLower()
+          $notes = [IO.File]::ReadAllText("$pwd\docs\release-notes\$tag.md") + "`n`nSHA-256 of Deimos.exe: ``$sha```n"
+          [IO.File]::WriteAllText("$pwd\notes.md", $notes)
+          gh release create $tag app\dist\Deimos.exe --verify-tag --title "Deimos $tag" --notes-file notes.md
+          if ($LASTEXITCODE) { exit 1 }
