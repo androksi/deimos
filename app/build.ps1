@@ -15,7 +15,7 @@ if (-not (Test-Path $zip) -or (Get-ChildItem engine | Where-Object { $_.LastWrit
 
 $fw = "$env:WINDIR\Microsoft.NET\Framework64\v4.0.30319"
 & "$fw\csc.exe" /nologo /unsafe /optimize /target:winexe /platform:x64 /codepage:65001 /nowarn:1591,0169,0649 `
-  /lib:"$fw\WPF" /r:PresentationFramework.dll /r:PresentationCore.dll /r:WindowsBase.dll /r:UIAutomationTypes.dll /r:UIAutomationProvider.dll /r:System.Xaml.dll /r:System.Web.Extensions.dll /r:System.IO.Compression.dll `
+  /lib:"$fw\WPF" /r:PresentationFramework.dll /r:PresentationCore.dll /r:WindowsBase.dll /r:UIAutomationTypes.dll /r:UIAutomationProvider.dll /r:System.Xaml.dll /r:System.Web.Extensions.dll /r:System.IO.Compression.dll /r:System.IO.Compression.FileSystem.dll `
   /win32manifest:src\app.manifest /win32icon:src\deimos.ico /resource:src\MainWindow.xaml,MainWindow.xaml /resource:src\catalog.json,catalog.json /resource:obj\engine.zip,engine.zip `
   "/out:$Out" $Sources src\SherpaOnnx\*.cs
 if ($LASTEXITCODE) { exit 1 }

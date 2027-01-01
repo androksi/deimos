@@ -17,11 +17,12 @@ namespace Deimos
         readonly JavaScriptSerializer json = new JavaScriptSerializer();
         readonly Process process; readonly IntPtr job;
 
-        public Translator(string engineDir, string modelsDir)
+        /// <param name="strong">Path of a strong model, or null to use only the light ones.</param>
+        public Translator(string engineDir, string modelsDir, string strong, Func<bool> cancelled)
         {
             Directory.CreateDirectory(modelsDir);
             process = Process.Start(new ProcessStartInfo(Path.Combine(engineDir, "deimos-translator.exe"),
-                "\"" + Path.Combine(engineDir, "translator.js") + "\" \"" + modelsDir + "\"")
+                "\"" + Path.Combine(engineDir, "translator.js") + "\" \"" + modelsDir + "\"" + (strong == null ? "" : " \"" + ModelStore.Runner + "\" \"" + strong + "\""))
             { UseShellExecute = false, CreateNoWindow = true, RedirectStandardInput = true, RedirectStandardOutput = true, StandardOutputEncoding = Encoding.UTF8 });
             // Windows closes the translator if this program ends for any reason.
             job = CreateJobObject(IntPtr.Zero, null);
@@ -29,7 +30,16 @@ namespace Deimos
             SetInformationJobObject(job, 9, ref info, Marshal.SizeOf(typeof(JobLimits)));
             AssignProcessToJobObject(job, process.Handle);
             Performance.KeepFast(process);
-            var hello = Read(); if (!(bool)hello["ready"]) throw new IOException("The translator could not start: " + hello["error"]);
+            // A strong model takes seconds to load; stay ready to give up.
+            var reading = System.Threading.Tasks.Task.Run(() => Read());
+            try
+            {
+                while (!((IAsyncResult)reading).AsyncWaitHandle.WaitOne(100)) if (cancelled()) throw new OperationCanceledException();
+                var hello = reading.GetAwaiter().GetResult();
+                if (!(bool)hello["ready"]) throw new IOException("The translator could not start: " + hello["error"]);
+                if (hello.ContainsKey("server")) using (var server = Process.GetProcessById(Convert.ToInt32(hello["server"]))) Performance.KeepFast(server);
+            }
+            catch { Dispose(); throw; }
         }
 
         Dictionary<string, object> Read()

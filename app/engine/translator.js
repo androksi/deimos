@@ -2,7 +2,7 @@
 // Request:  { text, from|null, targets: [..], previous|null }
 // Response: { from, out: { lang: text }, missing: [pair], ms }
 const fs = require("fs"), path = require("path"), readline = require("readline");
-const models = process.argv[2];
+const [models, runner, strongFile] = process.argv.slice(2); // the last two only with a strong model
 const ALIGN = { model: 256, lex: 64, vocab: 64, srcvocab: 64, trgvocab: 64 };
 const W = s => new Set(s.split(" "));
 const WORDS = {
@@ -86,25 +86,29 @@ function detect(text, previous) {
     finally { m.delete(); o.delete(); }
   }
   const reply = o => process.stdout.write(JSON.stringify(o) + "\n");
-  reply({ ready: true });
-  readline.createInterface({ input: process.stdin }).on("line", line => {
+  const strong = runner ? await require("./strong.js")(runner, strongFile) : null;
+  reply(strong ? { ready: true, server: strong.pid } : { ready: true });
+  readline.createInterface({ input: process.stdin }).on("line", async line => { // the program sends one request at a time
     const t0 = performance.now(), out = {}, missing = new Set();
     let from = null;
     try {
       const q = JSON.parse(line);
       from = q.from || detect(q.text, q.previous);
       let english = from === "en" ? q.text : null; // every route goes through English, so translate to it once
+      const better = {};
+      if (strong) await Promise.all(q.targets.filter(to => to !== from && strong.supports(to)).map(async to => { better[to] = await strong.translate(q.text, to).catch(() => null); }));
       for (const to of q.targets) {
         if (to === from) { out[to] = q.text; continue; }
+        if (better[to]) { out[to] = better[to]; continue; }
         const need = [];
         if (from !== "en") need.push(from + "-en");
         if (to !== "en") need.push("en-" + to);
         const absent = need.filter(p => !exists(p));
-        if (absent.length) { absent.forEach(p => missing.add(p)); continue; }
+        if (absent.length) { if (!(strong && strong.supports(to))) absent.forEach(p => missing.add(p)); continue; } // one failed sentence is no reason to download
         if (english === null) english = run(from + "-en", q.text);
         out[to] = to === "en" ? english : run("en-" + to, english);
       }
       reply({ from, out, missing: [...missing], ms: performance.now() - t0 });
     } catch (e) { reply({ from, out, missing: [], error: String(e), ms: 0 }); }
-  }).on("close", () => process.exit(0));
-})().catch(e => { process.stdout.write(JSON.stringify({ ready: false, error: String(e) }) + "\n"); process.exit(1); });
+  }).on("close", () => { if (strong) strong.stop(); process.exit(0); });
+})().catch(e => { process.stdout.write(JSON.stringify({ ready: false, error: e.message || String(e) }) + "\n"); process.exit(1); });

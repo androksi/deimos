@@ -20,7 +20,7 @@ namespace Deimos
         public event Action<float> Level = delegate { };
         public event Action<string> Ended = delegate { };            // error message or null
 
-        readonly string source, output, microphone;
+        readonly string source, output, microphone, speechModel, translationModel;
         readonly object asrGate = new object();
         readonly HashSet<string> fetching = new HashSet<string>();
         OfflineRecognizer recognizer; Translator translator; string engineDir;
@@ -28,14 +28,16 @@ namespace Deimos
 
         [DllImport("kernel32", CharSet = CharSet.Unicode)] static extern IntPtr LoadLibrary(string path);
 
-        public CaptionEngine(string source, string output, string microphone, string spoken, IEnumerable<string> targets)
+        public CaptionEngine(string source, string output, string microphone, string spoken, IEnumerable<string> targets, string speechModel, string translationModel)
         {
+            this.speechModel = speechModel; this.translationModel = translationModel;
             this.source = source; this.output = output; this.microphone = microphone; this.spoken = spoken; this.targets = targets.ToArray();
         }
 
         Thread thread;
 
-        public void Start() { thread = new Thread(Run) { IsBackground = true, Name = "engine" }; thread.Start(); }
+        /// <param name="before">Engines that must let go of their memory first.</param>
+        public void Start(params CaptionEngine[] before) { thread = new Thread(() => { foreach (var e in before) e.Wait(15000); Run(); }) { IsBackground = true, Name = "engine" }; thread.Start(); }
         /// <summary>Waits for a stopped engine to release its native memory.</summary>
         public bool Wait(int ms) { return thread.Join(ms); }
         public void Stop() { stop = true; }
@@ -45,7 +47,7 @@ namespace Deimos
         {
             spoken = spokenLanguage; if (spokenLanguage != null) heard = null;
             targets = captionLanguages.ToArray();
-            Fetch(ModelStore.PairsFor(spoken, targets));
+            Fetch(ModelStore.PairsFor(spoken, targets, translationModel));
         }
 
         void Run()
@@ -55,13 +57,15 @@ namespace Deimos
             {
                 Status("Starting", -1);
                 engineDir = ModelStore.EnsureEngine();
-                ModelStore.Ensure(true, ModelStore.PairsFor(spoken, targets), Status, () => stop);
+                ModelStore.Ensure(speechModel, translationModel, ModelStore.PairsFor(spoken, targets, translationModel), Status, () => stop);
                 Status("Loading speech model", -1);
                 Performance.KeepFast(Process.GetCurrentProcess());
                 // Load by full path: Windows ships its own, older onnxruntime.dll.
                 LoadLibrary(Path.Combine(engineDir, "onnxruntime.dll"));
                 if (LoadLibrary(Path.Combine(engineDir, "sherpa-onnx-c-api.dll")) == IntPtr.Zero) throw new IOException("The speech engine could not be loaded.");
-                recognizer = CreateRecognizer(); translator = new Translator(engineDir, ModelStore.Translation);
+                recognizer = CreateRecognizer();
+                Status("Loading translation model", -1);
+                translator = new Translator(engineDir, ModelStore.Translation, translationModel == Models.Firefox ? null : ModelStore.Strong(translationModel), () => stop);
                 using (var s = recognizer.CreateStream()) { s.AcceptWaveform(Listener.Rate, new float[Listener.Rate]); recognizer.Decode(s); }
                 translator.Translate("ok", spoken ?? "en", null, targets);
                 if (!stop)
@@ -83,17 +87,19 @@ namespace Deimos
             }
         }
 
+        string Find(string file) { return Directory.GetFiles(ModelStore.Speech(speechModel), file)[0]; }
+
         OfflineRecognizer CreateRecognizer()
         {
             var c = new OfflineRecognizerConfig();
             c.FeatConfig.SampleRate = Listener.Rate; c.FeatConfig.FeatureDim = 80;
-            c.ModelConfig.Transducer.Encoder = Path.Combine(ModelStore.Asr, "encoder.int8.onnx");
-            c.ModelConfig.Transducer.Decoder = Path.Combine(ModelStore.Asr, "decoder.int8.onnx");
-            c.ModelConfig.Transducer.Joiner = Path.Combine(ModelStore.Asr, "joiner.int8.onnx");
-            c.ModelConfig.Tokens = Path.Combine(ModelStore.Asr, "tokens.txt");
+            c.ModelConfig.Transducer.Encoder = Find("encoder*.onnx");
+            c.ModelConfig.Transducer.Decoder = Find("decoder*.onnx");
+            c.ModelConfig.Transducer.Joiner = Find("joiner*.onnx");
+            c.ModelConfig.Tokens = Find("tokens.txt");
             c.ModelConfig.ModelType = "nemo_transducer";
             c.ModelConfig.NumThreads = Math.Max(1, Math.Min(4, Environment.ProcessorCount / 2));
-            c.ModelConfig.Provider = "cpu:" + Path.Combine(engineDir, "ort.config");
+            c.ModelConfig.Provider = "cpu:" + Path.Combine(engineDir, speechModel == "redux" ? "ort-packed.config" : "ort.config") /* without packing, Redux is five times slower */;
             c.DecodingMethod = "greedy_search";
             return new OfflineRecognizer(c);
         }
@@ -137,7 +143,7 @@ namespace Deimos
             if (todo.Count == 0) return;
             new Thread(() =>
             {
-                try { ModelStore.Ensure(false, todo, Status, () => stop); if (!stop) Status("Listening", -1); }
+                try { ModelStore.Ensure(null, null, todo, Status, () => stop); if (!stop) Status("Listening", -1); }
                 catch (OperationCanceledException) { }
                 catch (Exception) { Status("Language download failed. Check your internet connection.", -1); Thread.Sleep(5000); }
                 finally { lock (fetching) foreach (var p in todo) fetching.Remove(p); }

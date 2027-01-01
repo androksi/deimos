@@ -25,7 +25,7 @@ namespace Deimos
         {
             Console.OutputEncoding = new UTF8Encoding(false);
             root = Path.GetFullPath(Opt(a, "data", "downloads"));
-            model = Path.Combine(root, @"asr\sherpa-onnx-nemo-parakeet-tdt-0.6b-v3-int8");
+            model = Path.Combine(root, Opt(a, "model", @"asr\sherpa-onnx-nemo-parakeet-tdt-0.6b-v3-int8"));
             string mode = a[0];
             int threads = int.Parse(Opt(a, "threads", "4"));
             string provider = Opt(a, "provider", "cpu");
@@ -68,9 +68,9 @@ namespace Deimos
         {
             var c = new OfflineRecognizerConfig();
             c.FeatConfig.SampleRate = Rate; c.FeatConfig.FeatureDim = 80;
-            c.ModelConfig.Transducer.Encoder = Path.Combine(model, "encoder.int8.onnx");
-            c.ModelConfig.Transducer.Decoder = Path.Combine(model, "decoder.int8.onnx");
-            c.ModelConfig.Transducer.Joiner = Path.Combine(model, "joiner.int8.onnx");
+            c.ModelConfig.Transducer.Encoder = Directory.GetFiles(model, "encoder*.onnx")[0];
+            c.ModelConfig.Transducer.Decoder = Directory.GetFiles(model, "decoder*.onnx")[0];
+            c.ModelConfig.Transducer.Joiner = Directory.GetFiles(model, "joiner*.onnx")[0];
             c.ModelConfig.Tokens = Path.Combine(model, "tokens.txt");
             c.ModelConfig.ModelType = "nemo_transducer";
             c.ModelConfig.NumThreads = threads;

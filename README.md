@@ -25,7 +25,7 @@ Someone is streaming in Russian and you only speak Portuguese. Open Deimos, pres
 - **Captions appear while people talk**, and correct themselves as the sentence unfolds.
 - **Detects the spoken language**, or lets you choose it.
 - **Nothing leaves your PC.** There is no account, no API key and no usage fee. The internet is only used to download models.
-- **Light on the processor.** It needs no graphics card.
+- **Pick your models.** Light ones run on any PC without a graphics card; stronger ones translate more naturally.
 
 ## Getting started
 
@@ -41,6 +41,24 @@ The first start downloads the speech model (488 MB) and the translation models y
 > [!NOTE]
 > The program is not code-signed yet, so Windows may show a "Windows protected your PC" notice the first time.
 
+## Models
+
+Choose them at the top of the window. Anything missing downloads when captions start, and an interrupted strong model continues where it stopped.
+
+| Speech model | Good for | Download | Memory |
+| --- | --- | --- | --- |
+| Light (Parakeet Redux) | Saving memory; makes more mistakes | 182 MB | 0.5 GB |
+| **Standard** (Parakeet v3) | Most PCs; the default | 488 MB | 0.9 GB |
+| Precise (Parakeet Ultra) | Fewest mistakes overall, also with noise | 488 MB | 0.9 GB |
+
+| Translation model | Good for | Download | Memory | Time per caption |
+| --- | --- | --- | --- | --- |
+| **Light** (Firefox Translations) | Any PC; the default. Takes slang literally | 15-55 MB per language | 0.2 GB | 0.05 s |
+| Strong (Hy-MT3 1.8B) | More natural, better with slang | 1.4 GB | 1.7 GB of graphics memory | 0.2 s |
+| Strongest (Hy-MT3 7B) | The most natural; updates less often | 3.9 GB | 4.5 GB of graphics memory | 0.9 s |
+
+Times were measured on an RTX 3050 6 GB laptop. Without a suitable graphics card the strong models run on the processor, which is slower. They also need Microsoft's [Visual C++ Redistributable (x64)](https://aka.ms/vs/17/release/vc_redist.x64.exe), which most PCs already have.
+
 ## Languages
 
 **Understands 25 spoken languages:** Bulgarian, Croatian, Czech, Danish, Dutch, English, Estonian, Finnish, French, German, Greek, Hungarian, Italian, Latvian, Lithuanian, Maltese, Polish, Portuguese, Romanian, Russian, Slovak, Slovenian, Spanish, Swedish and Ukrainian.
@@ -52,16 +70,16 @@ The first start downloads the speech model (488 MB) and the translation models y
 ```mermaid
 flowchart LR
     A[PC sound or microphone] --> B[Voice detector<br/>Silero VAD]
-    B --> C[Speech to text<br/>Parakeet TDT v3]
-    C --> D[Translation<br/>Firefox Translations]
+    B --> C[Speech to text<br/>Parakeet]
+    C --> D[Translation<br/>Firefox Translations or Hy-MT3]
     D --> E[Caption boxes]
 ```
 
-Translations go through English, so Russian to Portuguese is really Russian to English to Portuguese. English is translated once and reused for every caption.
+The Light translation model goes through English, so Russian to Portuguese is really Russian to English to Portuguese. English is translated once and reused for every caption. The strong models translate directly.
 
 ## Performance
 
-Measured on an Intel i5-13450HX laptop, using the processor only and short, clean recordings:
+Measured on an Intel i5-13450HX laptop, using the default models, the processor only and short, clean recordings:
 
 | | Result |
 | --- | --- |
@@ -74,7 +92,7 @@ Details are in [benchmark/README.md](benchmark/README.md).
 ## Known limits
 
 - Music, slang and people talking over each other lower the accuracy.
-- Idioms are often translated word for word.
+- The Light translation model often translates idioms word for word. The stronger ones do it less, but still make mistakes.
 - PCs with 8 GB of memory may feel tight.
 - Captions may not show over games in exclusive fullscreen. Use borderless mode.
 
@@ -108,7 +126,7 @@ To run the interface tests:
 
 1. Put downloaded models in `app/obj/test/models`.
 2. Put the Russian and French clips from sherpa-onnx's [`spoken-language-identification-test-wavs`](https://github.com/k2-fsa/sherpa-onnx/releases/tag/asr-models) in `app/tests`, named `russian.wav` and `french.wav`.
-3. Run `app/tests/build-test.ps1`, which builds the same app with sound coming from files, then `app/tests/lifecycle.ps1`.
+3. Run `app/tests/build-test.ps1`, which builds the same app with sound coming from files, then `app/tests/lifecycle.ps1` and `app/tests/models.ps1`. The second one needs the models it switches between.
 
 </details>
 
@@ -119,6 +137,9 @@ Deimos stands on excellent open work:
 | Project | Used for | License |
 | --- | --- | --- |
 | [Parakeet TDT 0.6b v3](https://huggingface.co/nvidia/parakeet-tdt-0.6b-v3) by NVIDIA | Speech recognition model | CC BY 4.0 |
+| [Parakeet Ultra](https://huggingface.co/moondream/parakeet-ultra) and [Redux](https://huggingface.co/moondream/parakeet-redux) by Moondream | Precise and Light speech models | CC BY 4.0 |
+| [Hy-MT3](https://huggingface.co/tencent/Hy-MT3-1.8B-GGUF) by Tencent | Strong translation models | Apache-2.0 |
+| [llama.cpp](https://github.com/ggml-org/llama.cpp) | Running the strong translation models | MIT |
 | [sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx) | Speech engine; its C# bindings in `SherpaOnnx/` were adapted to C# 5 | Apache-2.0 |
 | [ONNX Runtime](https://github.com/microsoft/onnxruntime) | Running the models | MIT |
 | [Silero VAD](https://github.com/snakers4/silero-vad) | Voice detection | MIT |

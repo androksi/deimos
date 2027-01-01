@@ -1,0 +1,12 @@
+asr_load_ms=1038 threads=4 provider=low-memory
+ru-russian.wav audio=3,6s decode_ms=349,164,154,158,157,157,164,160 | Нет провала, кроме того, чтобы больше не пытаться.
+pt-portuguese.wav audio=5,3s decode_ms=225,226,223,222,219,217,226,228 | O amor cura as pessoas, tanto as que o dão quanto as que o recebem.
+es-spanish.wav audio=2,4s decode_ms=126,127,124,121,120,118,124,122 | Más vale pájaro en mano que siguen volando.
+en-english.wav audio=1,0s decode_ms=72,70,69,69,69,70,70,71 | I love you.
+uk-ukrainian.wav audio=6,0s decode_ms=250,244,246,253,251,260,248,251 | Важливе завдання не стільки бачити ще невідоме, а дивитися на відоме очима, які не бачили.
+fr-french.wav audio=3,6s decode_ms=162,155,159,162,163,158,162,165 | Les Ome Runs d'hier ne gagnent pas les matchs d'aujourd'hui.
+de-german.wav audio=6,4s decode_ms=259,258,276,265,262,263,260,266 | Wenn man Glück hat, kann eine einzelne Fantasie eine Million Realitäten völlig verwandeln.
+it-italian.wav audio=4,3s decode_ms=189,192,189,189,191,193,195,186 | Gli uomini sono turbati non dalle cose, ma dal modo in cui le vedono.
+po-polish.wav audio=2,8s decode_ms=136,133,134,133,132,132,132,131 | Nie ma tego złego, co by na dobre nie wyszło.
+el-greek.wav audio=6,6s decode_ms=282,276,276,274,272,277,284,275 | Η επιτυχία δεν είναι το κλειδί για την ευτυχία. Η ευτυχία είναι το κλειδί για την επιτυχία.
+private_mb=896 working_set_mb=839

@@ -20,11 +20,7 @@ for (const [pair, versions] of Object.entries(groups)) {
 }
 fs.writeFileSync(output, JSON.stringify({
   base: "https://firefox-settings-attachments.cdn.mozilla.net/",
-  asr: {
-    url: "https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-nemo-parakeet-tdt-0.6b-v3-int8.tar.bz2",
-    folder: "sherpa-onnx-nemo-parakeet-tdt-0.6b-v3-int8", size: 488140948,
-    sha256: "45894326b0394a80b928be7f80dad937e94275acd0ebbd8de356c95f4d539f9d",
-  },
+  ...require("./models.json"), // speech and strong translation models
   pairs,
 }));
 console.log(Object.keys(pairs).length + " pairs");

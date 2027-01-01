@@ -24,6 +24,8 @@ namespace Deimos
         public string OutputDevice { get; set; }  // null = Windows default
         public string Microphone { get; set; }
         public string Spoken { get; set; }        // null = detect
+        public string SpeechModel { get; set; }       // null = standard
+        public string TranslationModel { get; set; }  // null = light
         public double TextSize { get; set; }
         public double Background { get; set; }
 

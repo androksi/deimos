@@ -8,6 +8,7 @@ using System.Windows;
 using System.Windows.Automation;
 using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
+using System.Windows.Input;
 using System.Windows.Interop;
 using System.Windows.Markup;
 using System.Windows.Media;
@@ -15,7 +16,7 @@ using System.Windows.Threading;
 
 [assembly: AssemblyTitle("Deimos")]
 [assembly: AssemblyProduct("Deimos")]
-[assembly: AssemblyVersion("0.1.0.0")]
+[assembly: AssemblyVersion("0.2.0.0")]
 [assembly: System.Runtime.Versioning.TargetFramework(".NETFramework,Version=v4.8")]
 
 namespace Deimos
@@ -25,7 +26,7 @@ namespace Deimos
         readonly Settings settings = Settings.Load();
         readonly List<CaptionWindow> windows = new List<CaptionWindow>();
         readonly Window main;
-        readonly ComboBox native, add, output, mic, spoken; readonly StackPanel list; readonly Button start; readonly Slider size, background;
+        readonly ComboBox native, add, output, mic, spoken, speech, translation; readonly Panel list; readonly Button start; readonly Slider size, background;
         readonly RadioButton pc, microphone, both; readonly TextBlock status; readonly Border meter, meterFill, track, fill;
         readonly DispatcherTimer save = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(600) };
         readonly List<CaptionEngine> started = new List<CaptionEngine>();
@@ -49,17 +50,25 @@ namespace Deimos
         {
             using (var s = Assembly.GetExecutingAssembly().GetManifestResourceStream("MainWindow.xaml")) main = (Window)XamlReader.Load(s);
             native = Find<ComboBox>("Native"); add = Find<ComboBox>("AddLanguage"); output = Find<ComboBox>("Output"); mic = Find<ComboBox>("Mic"); spoken = Find<ComboBox>("Spoken");
-            list = Find<StackPanel>("CaptionList"); start = Find<Button>("StartButton"); size = Find<Slider>("TextSizeSlider"); background = Find<Slider>("BackgroundSlider");
+            speech = Find<ComboBox>("SpeechModel"); translation = Find<ComboBox>("TranslationModel"); list = Find<Panel>("CaptionList"); start = Find<Button>("StartButton"); size = Find<Slider>("TextSizeSlider"); background = Find<Slider>("BackgroundSlider");
             pc = Find<RadioButton>("SourcePc"); microphone = Find<RadioButton>("SourceMic"); both = Find<RadioButton>("SourceBoth");
             status = Find<TextBlock>("StatusText"); meter = Find<Border>("Meter"); meterFill = Find<Border>("MeterFill"); track = Find<Border>("ProgressTrack"); fill = Find<Border>("ProgressFill");
 
-            // Many captions on a small screen: scroll instead of growing past the edge.
-            Find<ScrollViewer>("Scroller").MaxHeight = SystemParameters.WorkArea.Height - 48;
+            // Never taller than the screen: the settings scroll and the Start button stays in view.
+            main.MaxHeight = SystemParameters.WorkArea.Height;
+            var captions = Find<ScrollViewer>("CaptionScroller");
+            captions.PreviewMouseWheel += (s, e) =>
+            {
+                if (captions.ScrollableHeight > 0) return;
+                e.Handled = true; ((UIElement)captions.Parent).RaiseEvent(new MouseWheelEventArgs(e.MouseDevice, e.Timestamp, e.Delta) { RoutedEvent = UIElement.MouseWheelEvent });
+            };
 
             filling = true;
             native.ItemsSource = Languages.Caption; Select(native, settings.Native);
             var said = Languages.Spoken; said.Insert(0, new Language { Code = null, NameText = "Detect automatically" });
             spoken.ItemsSource = said; Select(spoken, settings.Spoken);
+            speech.ItemsSource = Models.Speech; speech.SelectedItem = Models.SpeechOrDefault(settings.SpeechModel);
+            translation.ItemsSource = Models.Translation; translation.SelectedItem = Models.TranslationOrDefault(settings.TranslationModel);
             size.Value = settings.TextSize; background.Value = settings.Background;
             (settings.Source == "mic" ? microphone : settings.Source == "both" ? both : pc).IsChecked = true;
             FillDevices(); FillCaptions(); ShowSource(); filling = false;
@@ -67,6 +76,9 @@ namespace Deimos
             native.SelectionChanged += (s, e) => { if (!filling) ChangeNative(((Language)native.SelectedItem).Code); };
             add.SelectionChanged += (s, e) => { var l = add.SelectedItem as Language; if (!filling && l != null) AddCaption(l.Code); };
             spoken.SelectionChanged += (s, e) => { if (filling) return; settings.Spoken = ((Language)spoken.SelectedItem).Code; Changed(); UpdateEngine(); };
+            speech.SelectionChanged += (s, e) => { var m = (ModelChoice)speech.SelectedItem; if (filling || m == null) return; settings.SpeechModel = m.Id; ModelChanged(m); };
+            translation.SelectionChanged += (s, e) => { var m = (ModelChoice)translation.SelectedItem; if (filling || m == null) return; settings.TranslationModel = m.Id; ModelChanged(m); };
+            foreach (var box in new[] { speech, translation }) { var b = box; b.DropDownOpened += (s, e) => { filling = true; b.Items.Refresh(); filling = false; }; } // what is downloaded may have changed
             RoutedEventHandler source = (s, e) => { if (filling) return; settings.Source = pc.IsChecked == true ? "pc" : microphone.IsChecked == true ? "mic" : "both"; ShowSource(); Changed(); Restart(); };
             pc.Checked += source; microphone.Checked += source; both.Checked += source;
             output.SelectionChanged += (s, e) => { if (filling || output.SelectedItem == null) return; settings.OutputDevice = ((AudioDevice)output.SelectedItem).Id; Changed(); Restart(); };
@@ -87,6 +99,13 @@ namespace Deimos
         static void Select(ComboBox box, string code) { box.SelectedItem = box.ItemsSource.Cast<Language>().FirstOrDefault(l => l.Code == code) ?? box.Items[0]; }
         void Changed() { save.Stop(); save.Start(); }
         void Say(string s) { status.Text = s; }
+
+        void ModelChanged(ModelChoice m)
+        {
+            Changed();
+            if (engine != null) Restart();
+            else Say(m.Installed == null || m.Installed() ? "Ready" : "Ready. " + Models.Size(m.Download) + " will download when captions start.");
+        }
 
         void FillDevices()
         {
@@ -114,14 +133,16 @@ namespace Deimos
             foreach (var c in settings.Captions)
             {
                 var item = c; string name = Languages.Name(c.Language);
-                var row = new DockPanel { Height = 38 };
-                var remove = new Button { Style = (Style)main.FindResource("Remove"), ToolTip = "Remove " + name, IsEnabled = settings.Captions.Count > 1 };
-                remove.Visibility = remove.IsEnabled ? Visibility.Visible : Visibility.Collapsed;
-                AutomationProperties.SetName(remove, "Remove " + name);
-                remove.Click += (s, e) => RemoveCaption(item.Language);
-                DockPanel.SetDock(remove, Dock.Right); row.Children.Add(remove);
-                row.Children.Add(new TextBlock { Text = name, VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(12, 0, 0, 0) });
-                list.Children.Add(new Border { Background = Brushes.Black, CornerRadius = new CornerRadius(4), Margin = new Thickness(0, 0, 0, 6), Child = row });
+                var tag = new StackPanel { Orientation = Orientation.Horizontal, Height = 32 };
+                tag.Children.Add(new TextBlock { Text = name, VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(12, 0, settings.Captions.Count > 1 ? 0 : 12, 0) });
+                if (settings.Captions.Count > 1)
+                {
+                    var remove = new Button { Style = (Style)main.FindResource("Remove"), ToolTip = "Remove " + name };
+                    AutomationProperties.SetName(remove, "Remove " + name);
+                    remove.Click += (s, e) => RemoveCaption(item.Language);
+                    tag.Children.Add(remove);
+                }
+                list.Children.Add(new Border { Background = Brushes.Black, CornerRadius = new CornerRadius(4), Margin = new Thickness(0, 0, 6, 6), Child = tag });
             }
             add.ItemsSource = Languages.Caption.Where(l => settings.Captions.All(c => c.Language != l.Code)).ToList(); add.SelectedIndex = -1;
             filling = was;
@@ -138,7 +159,7 @@ namespace Deimos
             CaptionsChanged();
         }
 
-        void AddCaption(string code) { settings.Captions.Add(new CaptionSettings { Language = code }); main.Dispatcher.BeginInvoke(new Action(CaptionsChanged)); }
+        void AddCaption(string code) { settings.Captions.Add(new CaptionSettings { Language = code }); main.Dispatcher.BeginInvoke(new Action(() => { CaptionsChanged(); Find<ScrollViewer>("CaptionScroller").ScrollToEnd(); })); }
         void RemoveCaption(string code) { if (settings.Captions.Count > 1) settings.Captions.RemoveAll(c => c.Language == code); else if (engine != null) { Stop(); return; } CaptionsChanged(); }
         void CaptionsChanged() { FillCaptions(); Changed(); if (engine != null) { SyncWindows(); UpdateEngine(); } }
 
@@ -164,13 +185,14 @@ namespace Deimos
 
         void Start()
         {
-            var me = new CaptionEngine(settings.Source, settings.OutputDevice, settings.Microphone, settings.Spoken, Targets); engine = me; started.RemoveAll(x => x.Wait(0)); started.Add(me);
+            var me = new CaptionEngine(settings.Source, settings.OutputDevice, settings.Microphone, settings.Spoken, Targets, Models.SpeechOrDefault(settings.SpeechModel).Id, Models.TranslationOrDefault(settings.TranslationModel).Id);
+            engine = me; started.RemoveAll(x => x.Wait(0)); var before = started.ToArray(); started.Add(me);
             Action<Action> ui = a => main.Dispatcher.BeginInvoke(new Action(() => { if (engine == me && !closing) a(); }));
             me.Caption += u => ui(() => { foreach (var w in windows) { string t; if (u.Translation.Text.TryGetValue(w.Code, out t)) w.Show(u.Source, t, u.Final); } });
             me.Status += (text, progress) => ui(() => { Say(progress < 0 ? text : string.Format("{0} ({1:P0})", text, progress)); Progress(progress); });
             me.Level += v => level = Math.Max(level, v);
             me.Ended += error => ui(() => { Stop(); if (error != null) Say(error); });
-            start.Content = "Stop captions"; meter.Visibility = Visibility.Visible; SyncWindows(); me.Start();
+            start.Content = "Stop captions"; meter.Visibility = Visibility.Visible; SyncWindows(); me.Start(before);
         }
 
         // Exiting while an engine is still releasing native memory crashes the process, so let it finish first.
