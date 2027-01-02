@@ -23,6 +23,7 @@ Someone is streaming in Russian and you only speak Portuguese. Open Deimos, pres
 - **Hears your PC or your microphone**, or both at once. No virtual cables or browser extensions.
 - **As many captions as you like.** Each language is a plain black box that you drag and resize, and it stays on top of your video.
 - **Captions appear while people talk**, and correct themselves as the sentence unfolds.
+- **Easy to follow.** The newest phrase stands out from the ones before it, and words flow in one by one once their wording settles, instead of flickering.
 - **Detects the spoken language**, or lets you choose it.
 - **Nothing leaves your PC.** There is no account, no API key and no usage fee. The internet is only used to download models.
 - **Pick your models.** Light ones run on any PC without a graphics card; stronger ones translate more naturally.
@@ -83,7 +84,8 @@ Measured on an Intel i5-13450HX laptop, using the default models, the processor 
 
 | | Result |
 | --- | --- |
-| Spoken word to translated caption | 0.5-0.75 s typical, about 2 s worst case |
+| Spoken word to translation | 0.5-0.75 s typical, about 2 s worst case |
+| Extra wait until the wording settles | about 1 s on average, 3.6 s at most in a 38 s clip, plus up to 0.8 s as words flow in |
 | Processor use | 3-10% of the PC |
 | Memory | about 1.2 GB with one caption, 1.5 GB with three |
 
@@ -127,6 +129,7 @@ To run the interface tests:
 1. Put downloaded models in `app/obj/test/models`.
 2. Put the Russian and French clips from sherpa-onnx's [`spoken-language-identification-test-wavs`](https://github.com/k2-fsa/sherpa-onnx/releases/tag/asr-models) in `app/tests`, named `russian.wav` and `french.wav`.
 3. Run `app/tests/build-test.ps1`, which builds the same app with sound coming from files, then `app/tests/lifecycle.ps1` and `app/tests/models.ps1`. The second one needs the models it switches between.
+4. `app/tests/steady.ps1` checks the caption text rules and needs no models. `app/tests/readable.ps1` photographs captions during long speech; give it any long English clip (16 kHz mono WAV) as `app/tests/long-english.wav`.
 
 </details>
 

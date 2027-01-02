@@ -5,7 +5,7 @@ function Cue($f) { [IO.File]::WriteAllText("$dir\c.tmp", "$PSScriptRoot\$f"); Mo
 function Open { $script:p = Start-Process "$dir\Deimos.exe" -PassThru; Start-Sleep 4; $script:main = (Get-DeimosWindow $p.Id | Where-Object Title -eq 'Deimos').Handle }
 function Status { (Get-Element $main 'StatusText').Current.Name }
 function Listening { $sw = [Diagnostics.Stopwatch]::StartNew(); Start-Sleep -Milliseconds 500; while ((Status) -ne 'Listening' -and $sw.Elapsed.TotalSeconds -lt 90) { Start-Sleep -Milliseconds 100 }; "$(Status) after $([math]::Round($sw.Elapsed.TotalSeconds,1)) s" }
-function Captions { Get-DeimosWindow $p.Id | Where-Object Title -like 'Deimos - *' | ForEach-Object { $r = [Windows.Automation.AutomationElement]::FromHandle([IntPtr]$_.Handle); "  [$($_.Title)] " + (($r.FindFirst('Descendants', (New-Object Windows.Automation.PropertyCondition ([Windows.Automation.AutomationElement]::ControlTypeProperty), ([Windows.Automation.ControlType]::Text)))).Current.Name -replace "`n", ' / ') } }
+function Captions { Get-DeimosWindow $p.Id | Where-Object Title -like 'Deimos - *' | ForEach-Object { "  [$($_.Title)] " + (Get-CaptionText $_.Handle) } }
 function Servers { @(Get-CimInstance Win32_Process -Filter "Name='llama-server.exe'" | Where-Object CommandLine -like '*obj\test*').Count }
 function StartInView { $b = (Get-Element $main 'StartButton').Current; $w = [Windows.Automation.AutomationElement]::FromHandle([IntPtr]$main).Current.BoundingRectangle; "window $($w.Height) px high, Start button visible: $(-not $b.IsOffscreen -and $b.BoundingRectangle.Bottom -le $w.Bottom)" }
 Open; [Win]::Shot($main, "$PSScriptRoot\shots\models-start.png"); StartInView

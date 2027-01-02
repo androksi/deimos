@@ -33,3 +33,7 @@ function Select-ComboItem($Combo, [string]$Name) {
   Start-Sleep -Milliseconds 200
   try { $Combo.GetCurrentPattern([Windows.Automation.ExpandCollapsePattern]::Pattern).Collapse() } catch {}
 }
+function Get-CaptionText([long]$Handle) {
+  $c = New-Object Windows.Automation.PropertyCondition ([Windows.Automation.AutomationElement]::ControlTypeProperty), ([Windows.Automation.ControlType]::Text)
+  ([Windows.Automation.AutomationElement]::FromHandle([IntPtr]$Handle).FindAll('Descendants', $c) | ForEach-Object { $_.Current.Name }) -join ' / '
+}

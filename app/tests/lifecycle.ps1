@@ -5,7 +5,7 @@ function Cue($f, $to) { [IO.File]::WriteAllText("$dir\c.tmp", "$PSScriptRoot\$f"
 function Open { $script:p = Start-Process "$dir\Deimos.exe" -PassThru; Start-Sleep 4; $script:main = (Get-DeimosWindow $p.Id | Where-Object Title -eq 'Deimos').Handle }
 function Listening { for ($i = 0; $i -lt 200 -and (Get-Element $main 'StatusText').Current.Name -ne 'Listening'; $i++) { Start-Sleep -Milliseconds 100 }; (Get-Element $main 'StatusText').Current.Name }
 function Pick($n) { (Get-Element $main $n).GetCurrentPattern([Windows.Automation.SelectionItemPattern]::Pattern).Select() }
-function Captions { Get-DeimosWindow $p.Id | Where-Object Title -like 'Deimos - *' | ForEach-Object { $r = [Windows.Automation.AutomationElement]::FromHandle([IntPtr]$_.Handle); "  [$($_.Title) @ $($_.Rect)] " + (($r.FindFirst('Descendants', (New-Object Windows.Automation.PropertyCondition ([Windows.Automation.AutomationElement]::ControlTypeProperty), ([Windows.Automation.ControlType]::Text)))).Current.Name -replace "`n", ' / ') } }
+function Captions { Get-DeimosWindow $p.Id | Where-Object Title -like 'Deimos - *' | ForEach-Object { "  [$($_.Title) @ $($_.Rect)] " + (Get-CaptionText $_.Handle) } }
 function Kids { @(Get-CimInstance Win32_Process -Filter "Name='deimos-translator.exe'" | Where-Object ParentProcessId -eq $p.Id).Count }
 Open; foreach ($l in 'English', 'Russian', 'Spanish', 'French') { Select-ComboItem (Get-Element $main 'AddLanguage') $l; Start-Sleep -Milliseconds 600 }
 Invoke-Element (Get-Element $main 'StartButton'); "running: $(Listening)"

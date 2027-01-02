@@ -121,6 +121,19 @@ namespace Deimos
             t.Start(); return t;
         }
 
+        sealed class Translated { public string Text, Spoken; public string[] Targets; public Translation Result; }
+        readonly Translated[] latest = new Translated[2]; // one per source, each used by its own thread
+
+        // A phrase often ends with the very text that was just translated.
+        Translation Translate(int id, string text)
+        {
+            string from = spoken; var wanted = targets; var l = latest[id];
+            if (l != null && l.Text == text && l.Spoken == from && l.Targets == wanted) return l.Result;
+            var t = translator.Translate(text, from, heard, wanted);
+            latest[id] = wanted.All(t.Text.ContainsKey) ? new Translated { Text = text, Spoken = from, Targets = wanted, Result = t } : null;
+            return t;
+        }
+
         void Recognize(int id, float[] audio, bool final)
         {
             string text;
@@ -130,7 +143,7 @@ namespace Deimos
                 using (var s = recognizer.CreateStream()) { s.AcceptWaveform(Listener.Rate, audio); recognizer.Decode(s); text = s.Result.Text.Trim(); }
             }
             if (!text.Any(char.IsLetterOrDigit)) return;
-            var wanted = targets; var t = translator.Translate(text, spoken, heard, wanted);
+            var t = Translate(id, text);
             if (spoken == null && final) heard = t.From;
             if (t.Missing.Count > 0) Fetch(t.Missing);
             Caption(new CaptionUpdate { Source = id, Final = final, Original = text, Translation = t });
